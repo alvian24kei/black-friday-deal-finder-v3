@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Beacon v3 — Real Black Friday Deals, Checked 28 Nov 2026</title>
+<meta name="description" content="A deal finder of real Black Friday and Cyber Monday deals, each checked on Saturday 28 November 2026 at its store or in a deals roundup that names the store.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#9670;</span>
+      <div>
+        <h1>Deal Beacon <span class="version">v3</span></h1>
+        <p class="tagline">Real Black Friday deals, checked by hand — not scraped, not guessed.</p>
+      </div>
+    </div>
+    <div class="checked-badge" id="checked-badge">Checked Sat 28 Nov 2026</div>
+  </div>
+</header>
+
+<main id="app">
+  <section class="hero" id="hero" aria-label="Best deals of the sale"></section>
+
+  <section class="toolbar" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search 117 deals — try &quot;OLED&quot;, &quot;AirPods&quot;, &quot;drill&quot;…" autocomplete="off">
+    <div class="toolbar-row">
+      <div class="pills" id="category-pills" role="group" aria-label="Category"></div>
+      <div class="selects">
+        <label>Store
+          <select id="store-filter"></select>
+        </label>
+        <label>Min. discount
+          <select id="discount-filter">
+            <option value="0">Any discount</option>
+            <option value="20">20% or more</option>
+            <option value="30">30% or more</option>
+            <option value="40">40% or more</option>
+            <option value="50">50% or more</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="sort-select">
+            <option value="best">Best deals first</option>
+            <option value="discount">Biggest % off</option>
+            <option value="saving">Biggest saving ($)</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </label>
+        <button id="saved-toggle" type="button" aria-pressed="false">Saved only</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="stats" id="stats"></p>
+
+  <section class="compare" id="compare" aria-label="Same product, two stores"></section>
+
+  <section class="grid" id="grid" aria-label="Deals"></section>
+
+  <section class="detail" id="detail" hidden></section>
+
+  <p class="empty" id="empty" hidden>No deals match. Loosen a filter or clear the search.</p>
+</main>
+
+<footer class="footer">
+  <h2>How the prices were checked</h2>
+  <p>Every deal on this page was found and checked on <strong>Saturday 28 November 2026</strong>, reading the price in a deals roundup that names the store (see SOURCES.md in the repository for the full list). The discount on each card is computed from the sale price and the usual price, so the percentage always matches the two prices. A verdict says whether the deal is really a deal: <strong>Best ever</strong> is a lowest price ever confirmed by the source; <strong>Hot</strong> is 50% or more off; <strong>Strong</strong> is 30–49% off; <strong>Good</strong> is 20–29% off; <strong>Routine</strong> is 10–19% off; <strong>Modest</strong> is under 10% off. Prices move fast on Black Friday weekend — always check the live price at the store before you pay.</p>
+  <p class="footer-note">Deal Beacon v3 — built for make.fun's “Build the best real Black Friday deal finder” bounty. All prices in US dollars.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
